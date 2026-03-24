@@ -199,3 +199,16 @@ supabase functions deploy <nom> --no-verify-jwt
 # Réparer l'historique des migrations
 supabase migration repair --status reverted <ID>
 ```
+
+---
+
+## 11. Règles supplémentaires
+
+### Interdiction de modifier ai_config via migration SQL
+Ne **jamais** créer de migration SQL contenant un `UPDATE ai_config` — les valeurs de prompts sont gérées exclusivement via l'Admin UI Scinuance.
+
+### Chemin local du repo
+Le chemin local de ce repo est `~/Documents/Scinuance/Systeme-Information/scinuance-backend/`.
+
+### Règle 8 — Synchronisation des prompts après déploiement Live
+Après tout déploiement Live, synchroniser manuellement les prompts modifiés en Labo vers Live via l'Admin UI Live. Un déploiement n'est pas complet sans cette étape.
